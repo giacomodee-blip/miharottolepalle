@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentino 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+    }
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      min-width: 100px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>Claudia 💕</h1>
+    <h2>Vuoi essere il mio San Valentino? 💌</h2>
+
+    <div id="buttons">
+      <button id="btn1">Sì</button>
+      <button id="btn2">No</button>
+    </div>
+
+    <p id="res" style="font-size:22px; margin-top:20px;"></p>
+  </div>
+
+  <script>
+    const btn1 = document.getElementById("btn1");
+    const btn2 = document.getElementById("btn2");
+    const res = document.getElementById("res");
+
+    function swapButtons() {
+      const temp = btn1.innerText;
+      btn1.innerText = btn2.innerText;
+      btn2.innerText = temp;
+    }
+
+    btn1.addEventListener("click", () => {
+      swapButtons();
+      checkResult(btn1.innerText);
+    });
+
+    btn2.addEventListener("click", () => {
+      swapButtons();
+      checkResult(btn2.innerText);
+    });
+
+    function checkResult(value) {
+      if (value === "Sì") {
+        res.innerText = "Ti amo hihi 💖";
+      } else {
+        res.innerText = "Ti ho incastrato, in realtà è un Sì stronzetta 😌❤️";
+      }
+    }
+  </script>
+</body>
+</html>
